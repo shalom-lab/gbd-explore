@@ -1161,3 +1161,66 @@ td svg {
     overflow-wrap: anywhere;
   }
 }
+.sourcebar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.sourcebar .link {
+  font-size: 13px;
+}
+.badge:hover {
+  border-color: var(--accent);
+}
+.topics {
+  padding: 4px 23px;
+  margin: 0;
+}
+.topics > div {
+  display: grid;
+  grid-template-columns: 18% 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+}
+.topics > div + div {
+  border-top: 1px solid var(--line);
+}
+.topics > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.topics button {
+  color: var(--text);
+  background: var(--light);
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.topics button:hover {
+  color: var(--accent);
+  background: var(--tile);
+}
+@media (max-width: 720px) {
+  .topics {
+    padding: 3px 15px;
+  }
+  .topics > div {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .topics button {
+    font-size: 13px;
+    padding: 5px 9px;
+  }
+  .topics > div > div {
+    gap: 6px;
+  }
+  .row-title h2 {
+    font-size: 18px;
+  }
+}

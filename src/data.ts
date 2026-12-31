@@ -263,7 +263,7 @@ export const fields: Field[] = [
       "职业风险|Occupational risks",
       "职业噪声|Occupational noise",
     ],
-    "吸烟、高收缩压、空气污染|Smoking, high blood pressure",
+    "吸烟、高收缩压、空气污染|Smoking, high systolic blood pressure",
     0,
     ["rei_name", "rei_id"],
   ),

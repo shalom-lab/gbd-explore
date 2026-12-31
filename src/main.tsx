@@ -1,3 +1,4 @@
+import { Topics } from "./Topics";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { get, set } from "idb-keyval";
@@ -106,7 +107,66 @@ function Bilingual({ s, t }: { s: string; t: T }) {
 }
 function Detail({ f, t, seed }: { f: Field; t: T; seed: string }) {
   const [q, change] = useState(seed);
-  const vals = f.values.filter((v) => matches(v, q));
+  const [category, choose] = useState(-1);
+  const categories =
+    f.key === "cause"
+      ? [
+          "传染病与妇幼营养|CMNN",
+          "非传染性疾病|Non-communicable",
+          "伤害|Injuries",
+        ]
+      : f.key === "risk"
+        ? [
+            "行为|Behavioral",
+            "代谢|Metabolic",
+            "环境与职业|Environmental and occupational",
+          ]
+        : [];
+  const markers =
+    f.key === "cause"
+      ? [
+          "Communicable, maternal, neonatal, and nutritional diseases",
+          "Non-communicable diseases",
+          "Injuries",
+        ]
+      : [
+          "Behavioral risks",
+          "Metabolic risks",
+          "Environmental and occupational risks",
+        ];
+  const boundaries = [
+    ...markers.map((m) => f.values.findIndex((v) => English(v) === m)),
+    f.values.length,
+  ];
+  const vals = f.values.filter(
+    (v, i) =>
+      matches(v, q) &&
+      (category < 0 ||
+        (i >= boundaries[category] && i < boundaries[category + 1])),
+  );
+  const hierarchy = [
+    "cause",
+    "location",
+    "risk",
+    "injury",
+    "etiology",
+    "impairment",
+  ].includes(f.key);
+  const refLink = hierarchy
+    ? sources.hierarchy
+    : ["age", "sex"].includes(f.key)
+      ? sources.dimensions
+      : ["measure", "metric", "sdi", "attribution", "life"].includes(f.key)
+        ? glossary
+        : sources.results;
+  const refLabel = hierarchy
+    ? "完整分类与编号 · GHDx|Full hierarchies · GHDx"
+    : refLink === glossary
+      ? "IHME 英文术语表 · Excel|IHME terms · Excel"
+      : refLink === sources.dimensions
+        ? "IHME 维度说明|IHME dimensions"
+        : "IHME 数据范围|IHME coverage";
+
   return (
     <>
       <div className="flex items-center gap-4">
@@ -121,6 +181,19 @@ function Detail({ f, t, seed }: { f: Field; t: T; seed: string }) {
         </div>
       </div>
       <p className="hint">{t(f.tip)}</p>
+      <div className="sourcebar">
+        <a className="link" href={refLink} target="_blank" rel="noreferrer">
+          {t(refLabel)} <ExternalLink size={14} />
+        </a>
+        <a
+          className="link"
+          href={sources.tool}
+          target="_blank"
+          rel="noreferrer"
+        >
+          GBD Results <ExternalLink size={14} />
+        </a>
+      </div>
       {f.values.length > 0 && (
         <>
           <h3>
@@ -128,7 +201,23 @@ function Detail({ f, t, seed }: { f: Field; t: T; seed: string }) {
               ? t("常用年份范围|Common year range")
               : t("取值示例|Example selections")}
           </h3>
-          {f.values.length > 10 && (
+          {categories.length > 0 && (
+            <div className="filters">
+              {["全部|All", ...categories].map((label, i) => (
+                <button
+                  key={label}
+                  aria-pressed={category === i - 1}
+                  onClick={() => {
+                    choose(i - 1);
+                    change("");
+                  }}
+                >
+                  {t(label)}
+                </button>
+              ))}
+            </div>
+          )}
+          {(f.values.length > 10 || seed) && (
             <Query
               q={q}
               update={change}
@@ -143,22 +232,22 @@ function Detail({ f, t, seed }: { f: Field; t: T; seed: string }) {
               </div>
             ))}
           </div>
-          {!vals.length && <Empty t={t} clear={() => change("")} />}
+          {!vals.length && (
+            <Empty
+              t={t}
+              clear={() => {
+                choose(-1);
+                change("");
+              }}
+            />
+          )}
         </>
       )}
       <div className="detailfoot">
         {t(
           "取值为教学示例，实际组合和拼写请以下载文件为准。|Examples only. Check combinations and spelling against your download.",
         )}{" "}
-        <a
-          href={
-            ["cause", "location", "risk"].includes(f.key)
-              ? sources.hierarchy
-              : sources.guide
-          }
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a href={sources.guide} target="_blank" rel="noreferrer">
           {t("查看官方说明|Official guide")} ↗
         </a>
       </div>
@@ -295,14 +384,20 @@ function Home({
       <section className="hero">
         <Globe dark={dark} />
         <div className="intro">
-          <div className="badge">
+          <a
+            className="badge"
+            href={sources.results}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t("GBD 2023 官方覆盖范围|GBD 2023 official coverage")}
+          >
             <i />
-            GBD 2023
-          </div>
+            GBD 2023 <ExternalLink size={12} />
+          </a>
           <h1>{t("全球疾病负担数据指南|Global Burden of Disease Guide")}</h1>
           <p>
             {t(
-              "从研究问题出发，了解 GBD 有哪些变量、怎么选、怎么用。|Find the variables and measures you need for your research question.",
+              "看看 GBD 收录了哪些数据，每个变量代表什么、有哪些取值。|Explore GBD data, variable definitions and available selections.",
             )}
           </p>
           <div className="stats">
@@ -323,7 +418,7 @@ function Home({
       <Section
         label={t("核心变量|Core variables")}
         to="dictionary"
-        link={t("查看完整字典|Full dictionary")}
+        link={t("查看变量字典|Variable dictionary")}
       />
       <div className="core">
         {fields.slice(0, 8).map((f) => (
@@ -343,6 +438,7 @@ function Home({
           </button>
         ))}
       </div>
+      <Topics t={t} open={open} />
       <Section
         label={t("研究示例|Research examples")}
         to="examples"

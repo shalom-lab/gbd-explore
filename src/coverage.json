@@ -1,0 +1,371 @@
+{
+  "source": "https://www.healthdata.org/sites/default/files/2025-11/GBD2023_Tool_outputs_and_indicators.xlsx",
+  "tools": [
+    "GBD Results tool",
+    "GBD Compare",
+    "GHDx",
+    "GBD Sources tool"
+  ],
+  "rows": [
+    {
+      "category": "GBD Component",
+      "name": "Mortality",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "GBD Component",
+      "name": "Population",
+      "flags": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "GBD Component",
+      "name": "Fertility",
+      "flags": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "GBD Component",
+      "name": "Migration",
+      "flags": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "GBD Component",
+      "name": "Causes of death",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "GBD Component",
+      "name": "Nonfatal health outcomes",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "GBD Component",
+      "name": "Risk factors",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "GBD Component",
+      "name": "Covariates",
+      "flags": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "Output",
+      "name": "Estimates",
+      "flags": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "category": "Output",
+      "name": "Data input sources",
+      "flags": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Age group",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Cause",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Impairment",
+      "flags": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Injuries by nature",
+      "flags": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Location",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Risk",
+      "flags": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Sex",
+      "flags": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "Dimension",
+      "name": "Year",
+      "flags": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Deaths",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Disability-adjusted life years (DALYs)",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Years lived with disability (YLDs)",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Years of life lost (YLLs)",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Prevalence",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Incidence",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Maternal mortality ratio (MMR)",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Probability of death",
+      "flags": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Life expectancy",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Healthy life expectancy (HALE)",
+      "flags": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Summary exposure value (SEV)",
+      "flags": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Life expectancy decomposition",
+      "flags": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Expected value (life expectancy, deaths, YLLs, YLDs, DALYs)",
+      "flags": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Covariates",
+      "flags": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Population",
+      "flags": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Migration",
+      "flags": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Fertility",
+      "flags": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "category": "Measure/indicator",
+      "name": "Universal healthcare (UHC) effective coverage index",
+      "flags": [
+        false,
+        false,
+        true,
+        false
+      ]
+    }
+  ]
+}
